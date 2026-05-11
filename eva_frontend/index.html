@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación 2 - Gestión de Jardinería</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link href="css/style.css" rel="stylesheet" type="text/css" />
+    <script src="js/trabajo.js"></script>
+    <script src="js/funciones.js"></script>
+</head>
+<body class="color-fondo" onload="listarTrabajos()">
+    
+    <header><h1 class="titulo-centrado">Gestión de "Servicios de Jardinería"</h1></header>
+
+    <div class="container contenedor-principal mb-4">
+        <div id="mensajes"></div>
+
+        <div class="row columnas mt-3">
+            <div class="col-md-1"><label><strong>ID pedido</strong></label></div>
+            <div class="col-md-4">
+                <div class="input-group">
+                    <input type="number" id="txtcod" class="form-control" placeholder="Ej: 1001" />
+                    <button class="btn btn-primary" onclick="consultarTrabajo()"><i class="bi bi-search"></i></button>
+                </div>
+            </div>
+            <div class="col-md-1 text-end"><label><strong>Cliente:</strong></label></div>
+            <div class="col-md-2"><input type="text" id="txtcli" class="form-control" /></div>
+            <div class="col-md-1 text-end"><label><strong>Teléfono:</strong></label></div>
+            <div class="col-md-2"><input type="text" id="txttel" class="form-control" /></div>
+        </div>
+
+        <div class="row columnas mt-3">
+            <div class="col-md-1"><label><strong>Dirección:</strong></label></div>
+            <div class="col-md-5"><input type="text" id="txtdir" class="form-control" /></div>
+            <div class="col-md-1 text-end"><label><strong>Comuna:</strong></label></div>
+            <div class="col-md-2">
+                <select class="form-select" id="cboCom">
+                    <option value="">Seleccione</option>
+                    <option value="Rancagua">Rancagua</option>
+                    <option value="Olivar">Olivar</option>
+                    <option value="Machalí">Machalí</option>
+                    <option value="Pichidegua">Pichidegua</option>
+                    <option value="Requínoa">Requínoa</option>
+                    <option value="Graneros">Graneros</option>
+                </select>
+            </div>
+            <div class="col-md-1 text-end"><label><strong>Servicio:</strong></label></div>
+            <div class="col-md-2">
+                <select class="form-select" id="cboSer">
+                    <option value="">Seleccione</option>
+                    <option value="Instalación">Instalación</option>
+                    <option value="Mantención">Mantención</option>
+                    <option value="Limpieza">Limpieza</option>
+                    <option value="Paisajismo">Paisajismo</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row columnas mt-3">
+            <div class="col-md-1"><label><strong>Fecha:</strong></label></div>
+            <div class="col-md-2"><input type="date" id="txtfec" class="form-control" /></div>
+            <div class="col-md-1 text-end"><label><strong>Metros²:</strong></label></div>
+            <div class="col-md-2"><input type="number" id="txtmts" class="form-control" /></div>
+            <div class="col-md-1 text-end"><label><strong>Precio:</strong></label></div>
+            <div class="col-md-2"><input type="number" id="txtpre" class="form-control" /></div>
+            <div class="col-md-1"><strong>Estado:</strong></div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="est" id="op1" value="Nuevo" checked>
+                    <label class="form-check-label" for="op1">Nuevo</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="est" id="op2" value="Terminado">
+                    <label class="form-check-label" for="op2">Terminado</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="est" id="op3" value="Pendiente">
+                    <label class="form-check-label" for="op3">Pendiente</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="row columnas mt-4 pb-3">
+            <div class="col-md-4">
+                <button class="btn btn-success botones-accion" onclick="registrarTrabajo()">Registrar <i class="bi bi-file-plus"></i></button>
+            </div>
+            <div class="col-md-4">
+                <button class="btn btn-warning botones-accion">Modificar <i class="bi bi-pencil"></i></button>
+            </div>
+            <div class="col-md-4">
+                <button class="btn btn-danger botones-accion" onclick="eliminarTrabajo()">Eliminar <i class="bi bi-trash"></i></button>
+            </div>
+        </div>
+    </div> 
+
+    <div class="contenedor-listado mt-3 p-3">
+        <h3>Listado De Todos los Registros</h3>
+        <table class="table table-hover text-center table-bordered">
+            <thead class="table">
+                <tr>
+                    <th>ID</th><th>Dirección</th><th>Cliente</th><th>Teléfono</th><th>Fecha</th>
+                    <th>Servicio</th><th>Comuna</th><th>Estado</th><th>Metros²</th><th>Precio</th>
+                </tr>
+            </thead>
+            <tbody id="tabladedatos"></tbody>
+        </table>
+        <div id="est_generales" class="text-center text-primary mt-2 fw-bold"></div>
+    </div>
+
+    <div class="contenedor-listado mt-3 p-3">
+        <h3>Listado De Registros Filtrados por Selección (Comuna)</h3>
+        <div class="row columnas mb-3">
+            <div class="col-md-4 offset-md-2">
+                <select id="cboFiltroCom" class="form-select">
+                    <option value="">Seleccione una Comuna</option>
+                    <option value="Rancagua">Rancagua</option>
+                    <option value="Olivar">Olivar</option>
+                    <option value="Machalí">Machalí</option>
+                    <option value="Pichidegua">Pichidegua</option>
+                    <option value="Requínoa">Requínoa</option>
+                    <option value="Graneros">Graneros</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <button class="btn btn-success botones-accion" onclick="filtrarPorSeleccion()">Filtrar por Selección <i class="bi bi-search"></i></button>
+            </div>
+        </div>
+        <table class="table table-hover text-center table-bordered">
+            <thead class="table">
+                <tr>
+                    <th>ID</th><th>Dirección</th><th>Cliente</th><th>Teléfono</th><th>Fecha</th>
+                    <th>Servicio</th><th>Comuna</th><th>Estado</th><th>Metros²</th><th>Precio</th>
+                </tr>
+            </thead>
+            <tbody id="tablaFiltradaCombo"></tbody>
+        </table>
+        <div id="est_filtradas_combo" class="text-center text-primary fw-bold"></div>
+    </div>
+
+    <div class="contenedor-listado mt-3 p-3 mb-5">
+        <h3>Listado De Registros Filtrados por Opción (Estado)</h3>
+        <div class="row columnas mb-3 justify-content-center">
+            <div class="col-md-6 text-center">
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="filtroOp" id="fop1" value="Nuevo" checked>
+                    <label class="form-check-label" for="fop1">Nuevo</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="filtroOp" id="fop2" value="Terminado">
+                    <label class="form-check-label" for="fop2">Terminado</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="filtroOp" id="fop3" value="Pendiente">
+                    <label class="form-check-label" for="fop3">Pendiente</label>
+                </div>
+                <button class="btn btn-success d-block botones-accion mt-2" onclick="filtrarPorOpcion()">
+                    Filtrar por Opción <i class="bi bi-search"></i>
+                </button>
+            </div>
+        </div>
+        <table class="table table-hover table-bordered text-center">
+            <thead class="table">
+                <tr>
+                    <th>ID</th><th>Dirección</th><th>Cliente</th><th>Teléfono</th><th>Fecha</th>
+                    <th>Servicio</th><th>Comuna</th><th>Estado</th><th>Metros²</th><th>Precio</th>
+                </tr>
+            </thead>
+            <tbody id="tablaFiltradaOpcion"></tbody>
+        </table>
+        <div id="est_filtradas_opcion" class="text-center text-primary fw-bold"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

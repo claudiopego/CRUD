@@ -1,0 +1,41 @@
+.color-fondo{
+    background-color: #d3d3d3;
+}
+
+h1, h2{
+    text-align: center;
+}
+.color-fondo {
+    background-color: #d3d3d3;
+}
+
+.titulo-centrado {
+    text-align: center;
+}
+
+.contenedor-principal {
+    width: 75%;
+    border: 5px solid #000000;
+    background-color: #ffffff;
+    font-size: 20px;
+}
+
+.botones-accion {
+    width: 100%;
+}
+
+.contenedor-listado {
+    width: 90%;
+    border: 5px solid #000000;
+    background-color: #ffffff;
+    font-size: 20px;
+    margin-left: auto;
+    margin-right: auto;
+    overflow: auto;
+}
+
+@media screen and (max-width:850px) {
+    .contenedor-listado {
+        width: 100%;
+    }
+}
